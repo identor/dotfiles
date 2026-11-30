@@ -42,6 +42,12 @@ config_git() {
     echo 'Configured git!'
 }
 
+# iTerm2 (macOS)
+config_iterm2() {
+    sh $DOTFILES_DIR/iterm2/install.sh
+    echo 'Configured iTerm2!'
+}
+
 # systemd
 config_systemd() {
     systemd_dir="$HOME/.config/systemd/user"
@@ -112,6 +118,7 @@ config_macos() {
     config_tmux
     config_zsh
     config_vim
+    config_iterm2
 
     echo 'Configured macOS!'
 }
@@ -119,7 +126,7 @@ config_macos() {
 # Individual targets: ./install.sh git tmux zsh vim
 for target in "$@"; do
     case $target in
-        git|tmux|zsh|vim) config_$target ;;
+        git|tmux|zsh|vim|iterm2) config_$target ;;
     esac
 done
 

@@ -15,7 +15,7 @@ git clone <this repo> ~/dotfiles && cd ~/dotfiles
 ./install.sh ubuntu     # apt + systemd + the same
 ./install.sh debian
 
-./install.sh git vim    # or just the pieces you want: git | tmux | zsh | vim
+./install.sh git vim    # or just the pieces you want: git | tmux | zsh | vim | iterm2
 ```
 
 On macOS, install [Homebrew](https://brew.sh) first; packages are listed in
@@ -32,6 +32,7 @@ On macOS, install [Homebrew](https://brew.sh) first; packages are listed in
 | `vim/vimrc`              | `~/.vimrc` (plugins via vim-plug)           |
 | `vim/{plugin,ftplugin,…}`| `~/.vim/…`                                  |
 | `vim/nvim`               | `~/.config/nvim` (sources `~/.vimrc`)       |
+| `iterm2/SolarizedLight.json` | iTerm2 `DynamicProfiles/`, set as default profile |
 
 ## Local, uncommitted overrides
 
