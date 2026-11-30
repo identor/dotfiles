@@ -5,6 +5,8 @@
 #
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$DOTFILES_DIR/lib/link.sh"
+export DOTFILES_BACKUP_DIR  # one backup folder per run, shared with sub-installers
 
 # apt — shared between ubuntu and debian
 config_apt() {
@@ -18,7 +20,7 @@ config_apt() {
 
 # tmux, see: https://github.com/tmux-plugins/tpm/issues/6#issuecomment-54520698
 config_tmux() {
-    ln -sf $DOTFILES_DIR/tmux/tmux.conf ~/.tmux.conf
+    link "$DOTFILES_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
     if [ ! -d ~/.tmux/plugins/tpm ]; then
         git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
     fi
@@ -32,6 +34,12 @@ config_tmux() {
     tmux kill-server
 
     echo 'Configured tmux!'
+}
+
+# git
+config_git() {
+    sh $DOTFILES_DIR/git/install.sh
+    echo 'Configured git!'
 }
 
 # systemd
@@ -59,6 +67,7 @@ config_vim() {
 config_ubuntu() {
     config_apt
     config_systemd
+    config_git
     config_tmux
     config_zsh
     config_vim
@@ -70,6 +79,7 @@ config_ubuntu() {
 config_debian() {
     config_apt
     config_systemd
+    config_git
     config_tmux
     config_zsh
     config_vim
@@ -82,6 +92,40 @@ config_debian() {
 
     echo 'Configured debian!'
 }
+
+# macOS — needs Homebrew (https://brew.sh)
+config_macos() {
+    if ! command -v brew >/dev/null 2>&1; then
+        for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+            [ -x $b ] && eval "$($b shellenv)"
+        done
+    fi
+    if ! command -v brew >/dev/null 2>&1; then
+        echo 'Homebrew is required. Install it first:'
+        echo '  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+        exit 1
+    fi
+
+    brew bundle --file="$DOTFILES_DIR/Brewfile"
+
+    config_git
+    config_tmux
+    config_zsh
+    config_vim
+
+    echo 'Configured macOS!'
+}
+
+# Individual targets: ./install.sh git tmux zsh vim
+for target in "$@"; do
+    case $target in
+        git|tmux|zsh|vim) config_$target ;;
+    esac
+done
+
+if [[ $@ == *"macos"* ]]; then
+    config_macos
+fi
 
 if [[ $@ == *"ubuntu"* ]]; then
     config_ubuntu

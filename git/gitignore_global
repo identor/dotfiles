@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+Session.vim
+tags
+
+# Env / secrets
+.env.local
+.envrc.local
+
+# Misc
+*.log
+.direnv/

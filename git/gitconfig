@@ -1,0 +1,59 @@
+# Shared git config. Identity (name/email) and machine-specific settings
+# live in ~/.gitconfig.local, which git/install.sh creates.
+[include]
+	path = ~/.gitconfig.local
+
+[core]
+	editor = nvim
+	excludesfile = ~/.gitignore_global
+	autocrlf = input
+	pager = less -FRX
+
+[init]
+	defaultBranch = main
+
+[color]
+	ui = auto
+
+[status]
+	showUntrackedFiles = all
+
+[fetch]
+	prune = true
+
+[pull]
+	ff = only
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[rebase]
+	autoStash = true
+	autoSquash = true
+
+[merge]
+	conflictstyle = zdiff3
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+
+[rerere]
+	enabled = true
+
+[branch]
+	sort = -committerdate
+
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	ci = commit
+	amend = commit --amend --no-edit
+	unstage = reset HEAD --
+	last = log -1 HEAD --stat
+	lg = log --graph --pretty=format:'%C(yellow)%h%Creset %C(blue)%ad%Creset %s%C(auto)%d %C(dim)<%an>%Creset' --date=short
+	recent = branch --sort=-committerdate --format='%(committerdate:relative)%09%(refname:short)'
+	wip = !git add -A && git commit -m WIP --no-verify
